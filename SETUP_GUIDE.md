@@ -39,7 +39,7 @@ docker --version  # Should show version
 ## Step 1: Navigate to ms1 Directory
 
 ```powershell
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 
 # Verify you're in the right place
 Get-ChildItem src/  # Should show: auth, businesses, submissions, etc.
@@ -162,7 +162,7 @@ Invoke-WebRequest -Uri http://localhost:4000/auth/signup `
 **In a NEW PowerShell terminal**:
 
 ```powershell
-cd d:\Project\EcoMatch\ms2-agent-service
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service
 
 # Verify you're in the right place
 Get-ChildItem app/  # Should show: agents, routers, reference_data, main.py, etc.
@@ -262,7 +262,7 @@ curl http://localhost:8000/health
 
 ```powershell
 # From ms1-core-api directory
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 
 # First, get a JWT token by logging in
 $loginBody = @{
@@ -396,7 +396,7 @@ Terms:
 **In a terminal with ms1 running or in a new one**:
 
 ```powershell
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 
 # Run all tests
 npm test
@@ -421,7 +421,7 @@ Tests:       8 passed, 8 total
 **In a terminal with ms2 running or in a new one**:
 
 ```powershell
-cd d:\Project\EcoMatch\ms2-agent-service
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service
 
 # Make sure venv is activated
 .\venv\Scripts\Activate.ps1
@@ -450,7 +450,7 @@ pytest -v
 This test goes through the entire happy path:
 
 ```powershell
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 
 # Test script: complete pipeline
 @"
@@ -678,20 +678,20 @@ npm install
 
 **Terminal 1 — ms1-core-api:**
 ```powershell
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 npm run dev
 # Runs on http://localhost:4000
 ```
 
 **Terminal 2 — PostgreSQL:**
 ```powershell
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 docker-compose ps  # Just to verify it's running
 ```
 
 **Terminal 3 — ms2-agent-service:**
 ```powershell
-cd d:\Project\EcoMatch\ms2-agent-service
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service
 .\venv\Scripts\Activate.ps1
 python run.py
 # Runs on http://localhost:8000
@@ -701,11 +701,11 @@ python run.py
 
 ```powershell
 # ms1 tests
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 npm test
 
 # ms2 tests
-cd d:\Project\EcoMatch\ms2-agent-service
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service
 .\venv\Scripts\Activate.ps1
 pytest -v
 ```
@@ -789,7 +789,7 @@ When all checkboxes are marked, both services are running correctly and ready fo
 
 **Next Steps:**
 1. Explore the APIs using the interactive docs (ms2: http://localhost:8000/docs)
-2. Review the submission pipeline in [src/submissions/routes.ts](d:\Project\EcoMatch\ms1-core-api\src\submissions\routes.ts)
+2. Review the submission pipeline in [src/submissions/routes.ts](d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api\src\submissions\routes.ts)
 3. Modify test cases to experiment with different materials/scenarios
 4. Prepare for Phase 1b (frontend + LangGraph + real LLM integration)
 

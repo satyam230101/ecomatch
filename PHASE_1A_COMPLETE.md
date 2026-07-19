@@ -8,7 +8,7 @@
 ## 🎯 What Was Built
 
 ### ✅ **ms1-core-api** (Express.js + TypeScript)
-**Location:** `d:\Project\EcoMatch\ms1-core-api\`  
+**Location:** `d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api\`  
 **Purpose:** REST API backend managing the complete submission pipeline
 
 - **25 files** | **3,500+ LOC** | **38 endpoints** across 8 route modules
@@ -21,7 +21,7 @@
 - Docker support ready
 
 ### ✅ **ms2-agent-service** (FastAPI + Python)
-**Location:** `d:\Project\EcoMatch\ms2-agent-service\`  
+**Location:** `d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service\`  
 **Purpose:** Stateless reasoning agents for material classification & matching
 
 - **24 files** | **1,100+ LOC** | **4 endpoints** (POST /classify, /match, /draft, /verify)
@@ -150,7 +150,7 @@ tests/
 ### **Install & Run ms1**
 
 ```bash
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 
 # Install dependencies
 npm install
@@ -172,7 +172,7 @@ npm run dev
 ### **Install & Run ms2**
 
 ```bash
-cd d:\Project\EcoMatch\ms2-agent-service
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service
 
 # Install dependencies
 pip install -r requirements.txt
@@ -414,9 +414,9 @@ Dev:
 - `phases.md` — Phase 1a/1b/1c breakdown
 
 **Implementation:**
-- ms1: [src/submissions/routes.ts](d:\Project\EcoMatch\ms1-core-api\src\submissions\routes.ts) — Full pipeline
-- ms2: [app/agents/scout.py](d:\Project\EcoMatch\ms2-agent-service\app\agents\scout.py) — Classification agent
-- ms2: [app/reference_data/categories.py](d:\Project\EcoMatch\ms2-agent-service\app\reference_data\categories.py) — Reference data
+- ms1: [src/submissions/routes.ts](d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api\src\submissions\routes.ts) — Full pipeline
+- ms2: [app/agents/scout.py](d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service\app\agents\scout.py) — Classification agent
+- ms2: [app/reference_data/categories.py](d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service\app\reference_data\categories.py) — Reference data
 
 ---
 

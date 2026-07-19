@@ -1,26 +1,198 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --bg: #0B0F19;
+  --fg: #E8EDF2;
+  --muted: #9CA3AF;
+  --card: rgba(15,23,42,0.62);
+  --glass-border: rgba(255,255,255,0.04);
+  --btn-text: #ffffff;
+  --header-bg: rgba(255,255,255,0.02);
+  --badge-bg: rgba(16,185,129,0.04);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Light theme overrides when `.light` exists on documentElement */
+.light {
+  --bg: #FFFFFF;
+  --fg: #0F172A;
+  --muted: #475569;
+  --card: rgba(255,255,255,0.85);
+  --glass-border: rgba(15,23,42,0.06);
+  --btn-text: #042028;
+  --header-bg: rgba(15,23,42,0.02);
+  --badge-bg: rgba(16,185,129,0.06);
+}
+
+html.light body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+html.light .bg-slate-950,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-900,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/40,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-800,
+html.light .bg-slate-800\/50,
+html.light .bg-slate-800\/60 {
+  background-color: var(--card) !important;
+}
+
+html.light .bg-slate-950 {
+  background-color: var(--bg) !important;
+}
+
+html.light .border-slate-900,
+html.light .border-slate-800,
+html.light .border-slate-900\/60 {
+  border-color: var(--glass-border) !important;
+}
+
+html.light .text-slate-100,
+html.light .text-white,
+html.light .text-slate-200,
+html.light .text-slate-300 {
+  color: var(--fg) !important;
+}
+
+html.light .text-slate-400,
+html.light .text-slate-500,
+html.light .text-slate-600,
+html.light .placeholder-slate-600::placeholder {
+  color: var(--muted) !important;
+}
+
+html.light .shadow-emerald-500\/10,
+html.light .shadow-emerald-500\/20 {
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.12) !important;
+}
+
+/* Utility: prefer variables for component backgrounds */
+.bg-primary {
+  background: linear-gradient(90deg, #1adb9b, #06B6D4);
+}
+
+/* Theme aware helpers */
+.fg { color: var(--fg) !important; }
+.muted { color: var(--muted) !important; }
+
+/* Header background and border */
+.app-header { background: var(--header-bg); border-bottom: 1px solid var(--glass-border); }
+
+/* Card */
+.card { background: var(--card); border: 1px solid var(--glass-border); color: var(--fg); }
+
+/* Badge */
+.badge { background: var(--badge-bg); border: 1px solid rgba(16,185,129,0.12); color: var(--fg); }
+
+/* Ghost button */
+.btn-ghost { background: transparent; border: 1px solid var(--glass-border); color: var(--fg); }
+
+/* Primary button uses gradient but text color adapts via var */
+.btn-primary { background: linear-gradient(90deg, #10B981, #06B6D4); color: var(--btn-text); }
+
+/* Ensure elements using .card have subtle backdrop blur on supported browsers */
+.card.backdrop { backdrop-filter: blur(6px); }
+
+/* ─── Admin: Business Cards ─────────────────────────────────────────────── */
+/* Dark mode (default) */
+.admin-biz-card {
+  background: rgba(30, 41, 59, 0.85); /* slate-800 tinted */
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  transition: box-shadow 0.2s;
+}
+.admin-biz-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+
+/* Light mode override */
+html.light .admin-biz-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 4px rgba(15,23,42,0.07);
+}
+html.light .admin-biz-card:hover { box-shadow: 0 4px 14px rgba(15,23,42,0.12); }
+
+/* Card heading */
+.admin-biz-name { color: #f8fafc; font-size: 1.125rem; font-weight: 700; }
+html.light .admin-biz-name { color: #0f172a; }
+
+/* Muted label above field value */
+.admin-field-label { font-size: 0.625rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; }
+
+/* Field value text */
+.admin-field-value { font-size: 0.875rem; font-weight: 500; color: #cbd5e1; }
+html.light .admin-field-value { color: #1e293b; }
+
+/* Icon pill background */
+.admin-icon-pill {
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  width: 1.75rem; height: 1.75rem;
+  border-radius: 0.5rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+html.light .admin-icon-pill {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+/* Divider inside card */
+.admin-biz-divider { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.5rem; }
+html.light .admin-biz-divider { border-top-color: #e2e8f0; }
+
+/* Reset password button */
+.admin-reset-btn {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem; font-weight: 600;
+  background: rgba(234,88,12,0.12);
+  border: 1px solid rgba(234,88,12,0.25);
+  color: #fb923c;
+  transition: background 0.15s, border-color 0.15s;
+  cursor: pointer;
+}
+.admin-reset-btn:hover {
+  background: rgba(234,88,12,0.2);
+  border-color: rgba(234,88,12,0.45);
+}
+html.light .admin-reset-btn {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #c2410c;
+}
+html.light .admin-reset-btn:hover { background: #ffedd5; }

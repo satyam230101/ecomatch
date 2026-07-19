@@ -16,8 +16,15 @@ import {
   AlertTriangle, 
   Loader2, 
   PlusCircle,
-  Clock
+  Clock,
+  Mail,
+  Phone,
+  Key,
+  Eye,
+  EyeOff,
+  ShieldCheck
 } from 'lucide-react';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function AdminConsole() {
   const { user, logout, loading: authLoading } = useAuth();
@@ -39,19 +46,13 @@ export default function AdminConsole() {
   const [haulerContact, setHaulerContact] = useState('');
   const [haulerArea, setHaulerArea] = useState('');
 
-  const hasFetched = React.useRef(false);
+  // Reset password modal state
+  const [resetModal, setResetModal] = useState<{ userId: string; businessName: string; email: string } | null>(null);
+  const [newPassword, setNewPassword] = useState('');
+  const [showNewPw, setShowNewPw] = useState(false);
+  const [resetSuccess, setResetSuccess] = useState(false);
 
-  useEffect(() => {
-    if (authLoading) return;
-    if (user?.role !== 'admin') {
-      router.push('/dashboard');
-      return;
-    }
-    // Guard: only fetch once per mount, not on every state change
-    if (hasFetched.current) return;
-    hasFetched.current = true;
-    fetchAdminData();
-  }, [user, authLoading]);
+  const hasFetched = React.useRef(false);
 
   const fetchAdminData = async () => {
     setLoading(true);
@@ -73,6 +74,18 @@ export default function AdminConsole() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (authLoading) return;
+    if (user?.role !== 'admin') {
+      router.push('/dashboard');
+      return;
+    }
+    // Guard: only fetch once per mount, not on every state change
+    if (hasFetched.current) return;
+    hasFetched.current = true;
+    fetchAdminData();
+  }, [user, authLoading]);
 
   const handleConfirmVerification = async (matchId: string, businessId: string) => {
     setError(null);
@@ -107,6 +120,26 @@ export default function AdminConsole() {
       await fetchAdminData();
     } catch (err: any) {
       setError(err.message || 'Failed to create hauler');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resetModal || !newPassword) return;
+    setError(null);
+    setSubmitting(true);
+    try {
+      await api.adminResetPassword(resetModal.userId, newPassword);
+      setResetSuccess(true);
+      setTimeout(() => {
+        setResetModal(null);
+        setNewPassword('');
+        setResetSuccess(false);
+      }, 1800);
+    } catch (err: any) {
+      setError(err.message || 'Failed to reset password');
     } finally {
       setSubmitting(false);
     }
@@ -204,7 +237,10 @@ export default function AdminConsole() {
           <h1 className="text-lg font-bold text-white uppercase tracking-wider">
             {activeTab === 'verifications' ? 'Verification Queue' : activeTab === 'events' ? 'Deal Audit Logs' : activeTab === 'haulers' ? 'Haulers Registry' : 'Business Profiles'}
           </h1>
-          <span className="text-xs text-slate-500">Marketplace Supervisor Console</span>
+          <div className="flex items-center space-x-4">
+            <span className="text-xs text-slate-500">Marketplace Supervisor Console</span>
+            <ThemeToggle className="relative top-0 right-0 z-10" />
+          </div>
         </header>
 
         <main className="flex-1 p-8 overflow-y-auto">
@@ -368,19 +404,105 @@ export default function AdminConsole() {
 
           {/* Tab 4: Registered Businesses */}
           {activeTab === 'businesses' && (
-            <div className="space-y-4">
-              <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider">Registered SME Profiles</h3>
+            <div className="space-y-5">
+              {/* Header */}
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-bold text-slate-100 uppercase tracking-wider">
+                  Registered SME Profiles
+                </h3>
+                <span className="text-sm text-slate-500">{businesses.length} account{businesses.length !== 1 ? 's' : ''}</span>
+              </div>
+
               {businesses.length === 0 ? (
-                <div className="p-8 text-center text-slate-500 text-sm">No businesses registered.</div>
+                <div className="bg-slate-900/20 border border-slate-800 rounded-2xl p-12 text-center text-slate-400 text-base">
+                  No businesses registered yet.
+                </div>
               ) : (
-                <div className="bg-slate-900/30 border border-slate-900 rounded-3xl overflow-hidden divide-y divide-slate-900">
+                <div className="grid gap-4">
                   {businesses.map((bz) => (
-                    <div key={bz.id} className="p-6">
-                      <span className="text-[10px] font-mono text-slate-500 block uppercase">BUSINESS ID: {bz.id}</span>
-                      <div className="text-sm font-bold text-white mt-1">{bz.name}</div>
-                      <div className="text-xs text-slate-400 mt-1 capitalize">Type: <span className="text-slate-300 font-medium">{bz.type.replace('_', ' ')}</span></div>
-                      <div className="text-xs text-slate-400">Location coordinates: <span className="text-slate-300 font-mono">({bz.lat}, {bz.lng})</span></div>
-                      <div className="text-xs text-slate-400">Street address: <span className="text-slate-300 font-medium">{bz.address}</span></div>
+                    <div
+                      key={bz.id}
+                      className="bg-slate-800/50 border border-slate-600 rounded-2xl p-6 flex items-start justify-between gap-6 shadow-sm hover:shadow-md transition-shadow"
+                    >
+                      {/* Left info */}
+                      <div className="min-w-0 flex-1 space-y-3">
+                        {/* Business name + type */}
+                        <div>
+                          <div className="text-lg font-bold text-white">{bz.name}</div>
+                          <div className="mt-0.5">
+                            <span className="inline-block text-xs font-semibold uppercase tracking-wide bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full capitalize">
+                              {bz.type.replace('_', ' ')}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Info grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-6">
+
+                          {/* Email */}
+                          <div className="flex items-center gap-2">
+                            <div className="shrink-0 flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                              <Mail className="h-3.5 w-3.5 text-emerald-400" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Email</div>
+                              <div className="text-sm font-medium text-slate-200 truncate">{bz.email}</div>
+                            </div>
+                            {bz.emailVerified ? (
+                              <span className="shrink-0 flex items-center gap-0.5 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                                <ShieldCheck className="h-3 w-3" /> Verified
+                              </span>
+                            ) : (
+                              <span className="shrink-0 text-[10px] font-bold text-orange-400 bg-orange-500/10 border border-orange-500/20 px-2 py-0.5 rounded-full">
+                                Unverified
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Phone */}
+                          <div className="flex items-center gap-2">
+                            <div className="shrink-0 flex items-center justify-center w-7 h-7 rounded-lg bg-slate-700 border border-slate-600">
+                              <Phone className="h-3.5 w-3.5 text-slate-400" />
+                            </div>
+                            <div>
+                              <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Phone</div>
+                              <div className="text-sm font-medium text-slate-200">{bz.phone}</div>
+                            </div>
+                          </div>
+
+                          {/* Address */}
+                          <div className="flex items-start gap-2 sm:col-span-2">
+                            <div className="shrink-0 flex items-center justify-center w-7 h-7 rounded-lg bg-slate-700 border border-slate-600 mt-0.5">
+                              <span className="text-[10px] text-slate-400">📍</span>
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Address</div>
+                              <div className="text-sm font-medium text-slate-200">{bz.address}</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* IDs footer */}
+                        <div className="pt-1 border-t border-slate-700/50 flex flex-wrap gap-x-6 gap-y-1">
+                          <div className="text-[11px] font-mono text-slate-400">BIZ ID: {bz.id}</div>
+                          <div className="text-[11px] font-mono text-slate-400">USER ID: {bz.userId}</div>
+                        </div>
+                      </div>
+
+                      {/* Reset Password button */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setResetModal({ userId: bz.userId, businessName: bz.name, email: bz.email });
+                          setNewPassword('');
+                          setShowNewPw(false);
+                          setResetSuccess(false);
+                        }}
+                        className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 hover:bg-orange-500/20 text-sm font-semibold transition-all shadow-sm"
+                      >
+                        <Key className="h-4 w-4" />
+                        Reset Password
+                      </button>
                     </div>
                   ))}
                 </div>
@@ -389,6 +511,92 @@ export default function AdminConsole() {
           )}
         </main>
       </div>
+
+      {/* Reset Password Modal */}
+      {resetModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+          onClick={() => setResetModal(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="w-full max-w-sm bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top glow */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-[1px] bg-gradient-to-r from-transparent via-orange-500 to-transparent" />
+
+            <div className="flex items-center gap-3 mb-4">
+              <div className="bg-orange-500/10 p-2 rounded-xl border border-orange-500/20">
+                <Key className="h-5 w-5 text-orange-400" />
+              </div>
+              <div>
+                <div className="text-sm font-bold text-white">Reset Password</div>
+                <div className="text-xs text-slate-400">{resetModal.businessName}</div>
+              </div>
+            </div>
+
+            <div className="mb-4 bg-slate-950/60 border border-slate-800 rounded-xl px-3 py-2 flex items-center gap-2">
+              <Mail className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+              <span className="text-xs font-mono text-slate-300">{resetModal.email}</span>
+            </div>
+
+            {resetSuccess ? (
+              <div className="flex flex-col items-center justify-center py-6 gap-3">
+                <div className="bg-emerald-500/10 p-3 rounded-full border border-emerald-500/20">
+                  <Check className="h-8 w-8 text-emerald-400" />
+                </div>
+                <span className="text-sm font-semibold text-emerald-400">Password reset successfully</span>
+              </div>
+            ) : (
+              <form onSubmit={handleResetPassword} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                    New Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showNewPw ? 'text' : 'password'}
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      placeholder="Min 8 characters"
+                      minLength={8}
+                      required
+                      autoFocus
+                      className="w-full bg-slate-950 border border-slate-800 focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 rounded-xl px-4 py-2.5 pr-10 text-sm placeholder-slate-600 transition-all outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowNewPw((p) => !p)}
+                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-200"
+                    >
+                      {showNewPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setResetModal(null)}
+                    className="flex-1 py-2 rounded-xl border border-slate-700 text-slate-400 hover:text-slate-200 text-xs font-semibold transition-all"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={submitting || newPassword.length < 8}
+                    className="flex-1 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                  >
+                    {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Set New Password'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

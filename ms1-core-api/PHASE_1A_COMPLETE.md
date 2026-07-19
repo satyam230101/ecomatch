@@ -3,7 +3,7 @@
 **Date**: 2026-07-14  
 **Service**: ms1-core-api (Express + TypeScript + Drizzle + PostgreSQL)  
 **Status**: Phase 1a scaffolding complete, ready for local testing  
-**Branch**: ms1-core-api (created in d:\Project\EcoMatch\ms1-core-api\)
+**Branch**: ms1-core-api (created in d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api\)
 
 ---
 
@@ -100,7 +100,7 @@ ms1-core-api/
 
 ### 1. Install dependencies
 ```bash
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 npm install
 ```
 
@@ -254,7 +254,7 @@ Once this project passes local testing:
 
 ## Deployed To
 
-- **Location**: d:\Project\EcoMatch\ms1-core-api\
+- **Location**: d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api\
 - **Status**: Ready for `npm install` + local testing
 - **Next Action**: Run locally, validate all rules, complete Phase 1a exit checklist
 

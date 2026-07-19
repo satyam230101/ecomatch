@@ -48,7 +48,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (loading) return;
 
-    const publicPaths = ['/login', '/signup', '/'];
+    const publicPaths = ['/login', '/signup', '/', '/forgot-password'];
     const isPublicPath = publicPaths.includes(pathname);
 
     if (!token && !isPublicPath) {
@@ -65,7 +65,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = async (email: string, password: string) => {
     try {
       const response = await api.login({ email, password });
-      
+
       const userObj: User = {
         id: response.userId,
         email: response.email,
@@ -76,7 +76,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       localStorage.setItem('ecomatch_token', response.token);
       localStorage.setItem('ecomatch_user', JSON.stringify(userObj));
-      
+
       setToken(response.token);
       setUser(userObj);
 
@@ -92,8 +92,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signup = async (signupData: any) => {
     try {
-      await api.signup(signupData);
-      router.push('/verify-pending');
+      const response = await api.signup(signupData);
+      const userObj: User = {
+        id: response.userId,
+        email: response.email,
+        role: response.role,
+        businessId: response.businessId,
+        businessName: response.businessName,
+      };
+
+      localStorage.setItem('ecomatch_token', response.token);
+      localStorage.setItem('ecomatch_user', JSON.stringify(userObj));
+      setToken(response.token);
+      setUser(userObj);
+
+      if (userObj.role === 'admin') {
+        router.push('/admin');
+      } else {
+        router.push('/dashboard');
+      }
     } catch (err) {
       throw err;
     }
@@ -123,6 +140,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(newContext);
     localStorage.setItem('ecomatch_user', JSON.stringify(newContext));
   };
+  if (loading) {
+  return <div className="flex items-center justify-center min-h-screen bg-slate-950 text-slate-100">
+    <p>Loading authentication...</p></div>; // or a spinner
+}
+ 
 
   return (
     <AuthContext.Provider

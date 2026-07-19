@@ -48,7 +48,7 @@ async function main() {
       role: 'admin' as const,
       emailVerified: true,
     },
-  ];
+    ];
 
   // 2. Mock Businesses
   const mockBusinesses = [

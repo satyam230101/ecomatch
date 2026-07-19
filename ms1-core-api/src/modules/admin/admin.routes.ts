@@ -27,5 +27,6 @@ router.get('/haulers', adminOnly, controller.getHaulers);
 router.post('/haulers', adminOnly, controller.createHauler);
 router.get('/businesses', adminOnly, controller.getBusinesses);
 router.get('/audit/log', adminOnly, controller.getAuditLog);
+router.post('/users/:userId/reset-password', adminOnly, controller.resetUserPassword);
 
 export default router;

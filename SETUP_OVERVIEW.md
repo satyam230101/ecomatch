@@ -114,7 +114,7 @@ COMPLETE ✓
 ### Terminal 1: ms1-core-api
 
 ```powershell
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 npm run dev
 ```
 
@@ -137,7 +137,7 @@ npm run dev
 ### Terminal 2: ms2-agent-service
 
 ```powershell
-cd d:\Project\EcoMatch\ms2-agent-service
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service
 .\venv\Scripts\Activate.ps1
 python run.py
 ```
@@ -162,7 +162,7 @@ python run.py
 ### Terminal 3: PostgreSQL (Docker)
 
 ```powershell
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 docker-compose up -d  # Starts once, runs in background
 ```
 
@@ -407,7 +407,7 @@ certificates
 ## 📖 Documentation Structure
 
 ```
-d:\Project\EcoMatch\
+d:\bootcamp project  final yr\New folder\EcoMatch\
 ├─ SETUP_GUIDE.md              ← You are here (step by step)
 ├─ SETUP_CHECKLIST.md          ← Track your progress
 ├─ QUICK_START.ps1            ← Automated commands
@@ -452,6 +452,6 @@ d:\Project\EcoMatch\
 
 ---
 
-**Ready to start? Go to [SETUP_GUIDE.md](d:\Project\EcoMatch\SETUP_GUIDE.md)!**
+**Ready to start? Go to [SETUP_GUIDE.md](d:\bootcamp project  final yr\New folder\EcoMatch\SETUP_GUIDE.md)!**
 
-Questions? Check [SETUP_CHECKLIST.md](d:\Project\EcoMatch\SETUP_CHECKLIST.md) or the troubleshooting sections in README files.
+Questions? Check [SETUP_CHECKLIST.md](d:\bootcamp project  final yr\New folder\EcoMatch\SETUP_CHECKLIST.md) or the troubleshooting sections in README files.

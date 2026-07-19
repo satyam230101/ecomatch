@@ -2,13 +2,16 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Recycle, ArrowRight, Loader2, AlertCircle, MapPin } from 'lucide-react';
+import { Recycle, ArrowRight, ArrowLeft, Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import ThemeToggle from '@/components/ThemeToggle';
+import PasswordStrengthMeter from '@/components/PasswordStrengthMeter';
 
 export default function Signup() {
   const { signup } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [businessName, setBusinessName] = useState('');
   const [businessType, setBusinessType] = useState('restaurant');
   const [address, setAddress] = useState('');
@@ -48,7 +51,19 @@ export default function Signup() {
   };
 
   return (
-    <div className="flex-1 flex flex-col justify-center items-center bg-slate-950 text-slate-100 min-h-screen py-12 px-4">
+    <div className="flex-1 flex flex-col justify-center items-center bg-slate-950 text-slate-100 min-h-screen py-12 px-4 relative">
+      {/* Back to Home */}
+      <Link
+        href="/"
+        className="absolute top-4 left-4 z-50 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/50 backdrop-blur-md text-slate-400 hover:text-emerald-400 text-xs font-medium transition-all duration-200 shadow-lg hover:shadow-emerald-500/10 group"
+        aria-label="Back to home"
+      >
+        <span className="flex items-center justify-center w-5 h-5 rounded-lg bg-slate-800 group-hover:bg-emerald-500/10 border border-slate-700 group-hover:border-emerald-500/30 transition-all duration-200">
+          <ArrowLeft className="h-3 w-3 group-hover:-translate-x-0.5 transition-transform duration-200" />
+        </span>
+        Home
+      </Link>
+      <ThemeToggle className="absolute top-4 right-4 z-50" />
       <div className="w-full max-w-lg bg-slate-900/60 border border-slate-900 p-8 rounded-3xl backdrop-blur-md shadow-2xl relative overflow-hidden">
         
         {/* Top Glow Accent */}
@@ -93,15 +108,26 @@ export default function Signup() {
               <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
                 Password
               </label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-4 py-2.5 text-sm placeholder-slate-600 transition-all outline-none"
-                disabled={loading}
-                required
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-4 py-2.5 pr-10 text-sm placeholder-slate-600 transition-all outline-none"
+                  disabled={loading}
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-200"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+              <PasswordStrengthMeter password={password} />
             </div>
           </div>
 

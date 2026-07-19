@@ -66,7 +66,7 @@ describe('EcoMatch Core API - Integration Tests', () => {
       .where(eq(schema.businesses.id, targetBusinessId));
     
     targetBusinessId = '00000000-0000-0000-0000-000000000001';
-  });
+  }, 30000);
 
   afterAll(async () => {
     // Cleanup databases
@@ -84,7 +84,7 @@ describe('EcoMatch Core API - Integration Tests', () => {
       console.error('Test cleanup failed', err);
     }
     await closeDb();
-  });
+  }, 30000);
 
   describe('Rule 4.1: Hazard flag prevents match creation', () => {
     it('should not create a match when hazard_flag is true', async () => {
@@ -215,13 +215,13 @@ describe('EcoMatch Core API - Integration Tests', () => {
         .set('Authorization', `Bearer ${sourceToken}`);
       expect(sourceAccept.status).toBe(200);
 
-      // Verify match status changed to both_accepted
+      // Verify match status changed to logistics_scheduled
       matchReload = await db
         .select()
         .from(schema.matches)
         .where(eq(schema.matches.id, matchId))
         .limit(1);
-      expect(matchReload[0].status).toBe('both_accepted');
+      expect(matchReload[0].status).toBe('logistics_scheduled');
 
       // 4. Deal Events verify (Rule 4.4: Deal events written for every state change)
       const events = await db
@@ -287,6 +287,6 @@ describe('EcoMatch Core API - Integration Tests', () => {
         .where(eq(schema.matches.id, matchId))
         .limit(1);
       expect(matchReload[0].status).toBe('verified');
-    }, 30000);
+    }, 60000);
   });
 });

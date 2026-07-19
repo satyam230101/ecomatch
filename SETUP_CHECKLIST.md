@@ -20,7 +20,7 @@ Current: ⭕
 ## 🔧 Setup ms1-core-api (Express + PostgreSQL) — 20 min
 
 ### Step 1: Prepare Directory
-- [ ] Navigate: `cd d:\Project\EcoMatch\ms1-core-api`
+- [ ] Navigate: `cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api`
 - [ ] Verify structure: See `src/`, `package.json`, `docker-compose.yml`
 
 **Status: ⭕**
@@ -108,7 +108,7 @@ Invoke-WebRequest -Uri http://localhost:4000/auth/signup `
 
 ### Step 8: Prepare Directory
 **In a NEW terminal:**
-- [ ] Navigate: `cd d:\Project\EcoMatch\ms2-agent-service`
+- [ ] Navigate: `cd d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service`
 - [ ] Verify structure: See `app/`, `run.py`, `requirements.txt`
 
 **Status: ⭕**
@@ -186,7 +186,7 @@ curl http://localhost:8000/health
 **Run this script in a NEW terminal:**
 
 ```powershell
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 
 # Login to get token
 $loginBody = @{
@@ -265,7 +265,7 @@ Write-Host "Has Rationale: $(-not [string]::IsNullOrEmpty($matchData.matchRation
 **In a NEW terminal (or stop dev server first):**
 
 ```powershell
-cd d:\Project\EcoMatch\ms1-core-api
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api
 npm test
 ```
 
@@ -279,7 +279,7 @@ npm test
 **In a NEW terminal:**
 
 ```powershell
-cd d:\Project\EcoMatch\ms2-agent-service
+cd d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service
 .\venv\Scripts\Activate.ps1
 pytest -v
 ```
@@ -355,8 +355,8 @@ When all checkboxes are checked, you have successfully:
 
 ### Need Help?
 
-1. Check [SETUP_GUIDE.md](d:\Project\EcoMatch\SETUP_GUIDE.md) — Detailed troubleshooting
-2. Check [PHASE_1A_COMPLETE.md](d:\Project\EcoMatch\PHASE_1A_COMPLETE.md) — Architecture overview
+1. Check [SETUP_GUIDE.md](d:\bootcamp project  final yr\New folder\EcoMatch\SETUP_GUIDE.md) — Detailed troubleshooting
+2. Check [PHASE_1A_COMPLETE.md](d:\bootcamp project  final yr\New folder\EcoMatch\PHASE_1A_COMPLETE.md) — Architecture overview
 3. Check terminal output for error messages
 4. See README.md in each service directory
 
@@ -407,11 +407,11 @@ Subsequent runs (dev cycle):
 
 | Document | Purpose |
 |----------|---------|
-| [SETUP_GUIDE.md](d:\Project\EcoMatch\SETUP_GUIDE.md) | Complete step-by-step guide with details |
-| [QUICK_START.ps1](d:\Project\EcoMatch\QUICK_START.ps1) | Automated setup script |
-| [PHASE_1A_COMPLETE.md](d:\Project\EcoMatch\PHASE_1A_COMPLETE.md) | Architecture overview |
-| [ms1 README](d:\Project\EcoMatch\ms1-core-api\README.md) | ms1-specific documentation |
-| [ms2 README](d:\Project\EcoMatch\ms2-agent-service\README.md) | ms2-specific documentation |
+| [SETUP_GUIDE.md](d:\bootcamp project  final yr\New folder\EcoMatch\SETUP_GUIDE.md) | Complete step-by-step guide with details |
+| [QUICK_START.ps1](d:\bootcamp project  final yr\New folder\EcoMatch\QUICK_START.ps1) | Automated setup script |
+| [PHASE_1A_COMPLETE.md](d:\bootcamp project  final yr\New folder\EcoMatch\PHASE_1A_COMPLETE.md) | Architecture overview |
+| [ms1 README](d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api\README.md) | ms1-specific documentation |
+| [ms2 README](d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service\README.md) | ms2-specific documentation |
 
 ---
 

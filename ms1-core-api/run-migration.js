@@ -16,10 +16,14 @@ async function main() {
     await client.connect();
     console.log('✓ Connected to PostgreSQL.');
 
-    const sqlFilePath = path.join(__dirname, 'migrations', '0000_modern_chameleon.sql');
-    if (!fs.existsSync(sqlFilePath)) {
-      throw new Error(`Migration SQL file not found at ${sqlFilePath}. Run "npx drizzle-kit generate" first.`);
+    // Find the latest migration file
+    const migrationsDir = path.join(__dirname, 'migrations');
+    const files = fs.readdirSync(migrationsDir).filter(f => f.endsWith('.sql'));
+    if (files.length === 0) {
+      throw new Error(`No migration SQL files found. Run "npx drizzle-kit generate" first.`);
     }
+    const latestMigration = files.sort().pop();
+    const sqlFilePath = path.join(migrationsDir, latestMigration);
 
     console.log('Reading migration file...');
     const rawSql = fs.readFileSync(sqlFilePath, 'utf8');

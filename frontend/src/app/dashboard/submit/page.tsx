@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { api } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
@@ -13,7 +13,10 @@ import {
   CheckCircle, 
   ShieldAlert, 
   Search, 
-  DollarSign
+  ChevronDown,
+  X,
+  ExternalLink,
+  ZoomIn
 } from 'lucide-react';
 
 export default function SubmitSurplus() {
@@ -25,13 +28,25 @@ export default function SubmitSurplus() {
   // Form fields
   const [description, setDescription] = useState('');
   const [cost, setCost] = useState('50');
+  const [currency, setCurrency] = useState('USD');
   const [frequency, setFrequency] = useState('monthly');
   const [photoRef, setPhotoRef] = useState('');
+  const [localPreview, setLocalPreview] = useState(''); // object URL for instant display
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const localPreviewRef = useRef<string>('');
 
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    // Create a local preview URL immediately so the user sees their actual image
+    if (localPreviewRef.current) {
+      URL.revokeObjectURL(localPreviewRef.current);
+    }
+    const preview = URL.createObjectURL(file);
+    localPreviewRef.current = preview;
+    setLocalPreview(preview);
 
     setUploadingPhoto(true);
     setError(null);
@@ -44,6 +59,10 @@ export default function SubmitSurplus() {
       setPhotoRef(response.url);
     } catch (err: any) {
       setError(err.message || 'Photo upload failed. Please try again.');
+      // Revert preview on failure
+      URL.revokeObjectURL(preview);
+      localPreviewRef.current = '';
+      setLocalPreview('');
     } finally {
       setUploadingPhoto(false);
     }
@@ -150,18 +169,40 @@ export default function SubmitSurplus() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
-                  Disposal Cost per Ton / Unit ($)
+                  Disposal Cost per Ton / Unit
                 </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-600">
-                    <DollarSign className="h-4 w-4" />
+                <div className="flex">
+                  {/* Currency Selector */}
+                  <div className="relative">
+                    <select
+                      value={currency}
+                      onChange={(e) => setCurrency(e.target.value)}
+                      disabled={loading}
+                      aria-label="Currency"
+                      className="h-full appearance-none bg-slate-800 border border-slate-700 hover:border-emerald-500/50 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-l-xl pl-3 pr-7 py-3 text-sm font-semibold text-slate-300 transition-all outline-none cursor-pointer"
+                    >
+                      <option value="USD">$ USD</option>
+                      <option value="EUR">€ EUR</option>
+                      <option value="GBP">£ GBP</option>
+                      <option value="INR">₹ INR</option>
+                      <option value="JPY">¥ JPY</option>
+                      <option value="AUD">A$ AUD</option>
+                      <option value="CAD">C$ CAD</option>
+                      <option value="SGD">S$ SGD</option>
+                      <option value="BRL">R$ BRL</option>
+                      <option value="MXN">$ MXN</option>
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-500" />
                   </div>
+                  {/* Amount Input */}
                   <input
                     type="number"
                     value={cost}
                     onChange={(e) => setCost(e.target.value)}
                     placeholder="50"
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl pl-9 pr-4 py-3 text-sm placeholder-slate-600 transition-all outline-none"
+                    min="0"
+                    step="0.01"
+                    className="flex-1 bg-slate-950 border border-l-0 border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-r-xl px-4 py-3 text-sm placeholder-slate-600 transition-all outline-none"
                     disabled={loading}
                     required
                   />
@@ -192,22 +233,109 @@ export default function SubmitSurplus() {
               </label>
               
               {photoRef ? (
-                <div className="bg-slate-950 border border-emerald-500/20 p-4 rounded-xl flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <img src={photoRef} alt="Surplus Upload" className="h-12 w-12 rounded-lg object-cover border border-slate-800" />
-                    <div>
-                      <span className="text-xs font-bold text-white block">Image Uploaded Successfully</span>
-                      <span className="text-[10px] text-slate-500 block truncate max-w-[200px]">{photoRef}</span>
+                <>
+                  {/* Preview Card */}
+                  <div className="bg-slate-950 border border-emerald-500/20 rounded-xl overflow-hidden">
+                    {/* Large clickable image */}
+                    <button
+                      type="button"
+                      onClick={() => setLightboxOpen(true)}
+                      className="relative w-full block group"
+                      aria-label="View full image"
+                    >
+                      <img
+                        src={localPreview || photoRef}
+                        alt="Uploaded material"
+                        className="w-full h-48 object-cover transition-all duration-300 group-hover:brightness-75"
+                      />
+                      {/* Hover overlay */}
+                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                        <div className="flex items-center gap-2 bg-black/60 backdrop-blur-sm px-4 py-2 rounded-full">
+                          <ZoomIn className="h-4 w-4 text-white" />
+                          <span className="text-xs font-semibold text-white">View Full Image</span>
+                        </div>
+                      </div>
+                    </button>
+
+                    {/* Footer row */}
+                    <div className="px-4 py-3 flex items-center justify-between">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <CheckCircle className="h-4 w-4 text-emerald-400 shrink-0" />
+                        <div className="min-w-0">
+                          <span className="text-xs font-bold text-white block">Image Uploaded Successfully</span>
+                          <span className="text-[10px] text-slate-500 block truncate max-w-[220px]">{photoRef}</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <a
+                          href={photoRef}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          Open
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPhotoRef('');
+                            if (localPreviewRef.current) {
+                              URL.revokeObjectURL(localPreviewRef.current);
+                              localPreviewRef.current = '';
+                            }
+                            setLocalPreview('');
+                          }}
+                          className="text-xs text-red-400 hover:text-red-300 font-semibold transition-colors"
+                        >
+                          Remove
+                        </button>
+                      </div>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setPhotoRef('')}
-                    className="text-xs text-red-400 hover:text-red-300 font-semibold"
-                  >
-                    Remove
-                  </button>
-                </div>
+
+                  {/* Lightbox Modal */}
+                  {lightboxOpen && (
+                    <div
+                      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+                      onClick={() => setLightboxOpen(false)}
+                      role="dialog"
+                      aria-modal="true"
+                      aria-label="Image preview"
+                    >
+                      <div
+                        className="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {/* Close button */}
+                        <button
+                          type="button"
+                          onClick={() => setLightboxOpen(false)}
+                          className="absolute -top-4 -right-4 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-slate-800 border border-slate-700 hover:border-emerald-500/50 text-slate-400 hover:text-white transition-all"
+                          aria-label="Close preview"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                        {/* Full image */}
+                        <img
+                          src={localPreview || photoRef}
+                          alt="Uploaded material full view"
+                          className="max-h-[80vh] w-auto rounded-xl border border-slate-800 shadow-2xl object-contain"
+                        />
+                        {/* Open in new tab */}
+                        <a
+                          href={photoRef}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 flex items-center gap-2 text-xs text-slate-400 hover:text-emerald-400 transition-colors"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          Open original in new tab
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                </>
               ) : (
                 <div className="bg-slate-950 border border-slate-800 border-dashed rounded-xl p-6 text-center hover:border-emerald-500/50 transition-all relative">
                   <input

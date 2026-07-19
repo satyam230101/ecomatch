@@ -4,8 +4,6 @@ import { v4 as uuidv4 } from 'uuid';
 import { AuthRepository } from './auth.repository';
 import { AppError, ErrorCodes } from '../../lib/errors';
 import { logger } from '../../lib/logger';
-import { sendEmail } from '../../lib/mailer';
-import { verificationEmailHtml } from '../../lib/email-templates';
 
 export class AuthService {
   private repository: AuthRepository;
@@ -72,18 +70,15 @@ export class AuthService {
     const userId = uuidv4();
     const businessId = uuidv4();
 
-    const verificationToken = uuidv4();
-    const verificationExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
-
     await this.repository.createUserAndBusiness(
       {
         id: userId,
         email,
         passwordHash,
         role: 'business',
-        emailVerified: false,
-        emailVerificationToken: verificationToken,
-        emailVerificationExpiry: verificationExpiry,
+        emailVerified: true,
+        emailVerificationToken: null,
+        emailVerificationExpiry: null,
       },
       {
         id: businessId,
@@ -97,25 +92,13 @@ export class AuthService {
       }
     );
 
-    // Send verification email in background
-    const backendUrl = `http://localhost:${process.env.PORT || 4000}`;
-    const verifyUrl = `${backendUrl}/auth/verify-email?token=${verificationToken}`;
-    
-    sendEmail(
-      email,
-      `Verify your EcoMatch account — ${businessName}`,
-      verificationEmailHtml(businessName, verifyUrl)
-    ).catch((err) => {
-      logger.error('Failed to send verification email', { email, error: err.message });
-    });
-
     const token = jwt.sign(
       { userId, role: 'business', email },
       process.env.JWT_SECRET || 'secret',
       { expiresIn: '7d' }
     );
 
-    return { token, userId, businessId };
+    return { token, userId, businessId, role: 'business', email };
   }
 
   async login(params: any) {
@@ -135,10 +118,6 @@ export class AuthService {
       throw new AppError(ErrorCodes.INVALID_CREDENTIALS, 401, 'Invalid email or password');
     }
 
-    if (!user.emailVerified) {
-      throw new AppError(ErrorCodes.UNAUTHORIZED, 401, 'Please verify your email address before logging in.');
-    }
-
     const token = jwt.sign(
       { userId: user.id, role: user.role, email: user.email },
       process.env.JWT_SECRET || 'secret',
@@ -156,26 +135,6 @@ export class AuthService {
     return { token, userId: user.id, businessId, role: user.role };
   }
 
-  async verifyEmail(token: string) {
-    if (!token) {
-      throw new AppError(ErrorCodes.INVALID_REQUEST, 400, 'Verification token is required');
-    }
-
-    const user = await this.repository.getUserByVerificationToken(token);
-    if (!user) {
-      throw new AppError(ErrorCodes.INVALID_REQUEST, 400, 'Invalid or expired verification token');
-    }
-
-    const expiry = user.emailVerificationExpiry;
-    if (expiry && new Date() > new Date(expiry)) {
-      throw new AppError(ErrorCodes.INVALID_REQUEST, 400, 'Verification token has expired');
-    }
-
-    await this.repository.markEmailVerified(user.id);
-    logger.info('Email verified successfully', { userId: user.id, email: user.email });
-    return { success: true };
-  }
-
   async deleteAccount(userId: string) {
     if (!userId) {
       throw new AppError(ErrorCodes.INVALID_REQUEST, 400, 'User ID is required');
@@ -188,6 +147,26 @@ export class AuthService {
 
     await this.repository.deleteUser(userId);
     logger.info('User account deleted successfully', { userId, email: user.email });
+    return { success: true };
+  }
+
+  async resetPassword(params: any) {
+    const { email, password } = params;
+
+    if (!email || !password) {
+      throw new AppError(ErrorCodes.INVALID_REQUEST, 400, 'Email and password are required');
+    }
+
+    const user = await this.repository.getUserByEmail(email);
+    if (!user) {
+      throw new AppError(ErrorCodes.INVALID_REQUEST, 404, 'User with this email not found');
+    }
+
+    const saltRounds = parseInt(process.env.BCRYPT_ROUNDS || '10', 10);
+    const passwordHash = await bcrypt.hash(password, saltRounds);
+
+    await this.repository.updateUserPassword(user.id, passwordHash);
+    logger.info('User password reset successfully', { userId: user.id, email });
     return { success: true };
   }
 }

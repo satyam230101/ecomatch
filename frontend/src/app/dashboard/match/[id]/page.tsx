@@ -30,10 +30,6 @@ export default function MatchReview({ params }: { params: Promise<{ id: string }
   const [myDraft, setMyDraft] = useState<any>(null);
   const [myRole, setMyRole] = useState<'source' | 'target' | null>(null);
 
-  useEffect(() => {
-    fetchMatchDetails();
-  }, [submissionId]);
-
   const fetchMatchDetails = async () => {
     setLoading(true);
     setError(null);
@@ -63,6 +59,10 @@ export default function MatchReview({ params }: { params: Promise<{ id: string }
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchMatchDetails();
+  }, [submissionId]);
 
   const handleAccept = async () => {
     if (!myDraft) return;
@@ -139,12 +139,19 @@ export default function MatchReview({ params }: { params: Promise<{ id: string }
         <p className="text-sm text-slate-300 leading-relaxed">
           {match.matchRationale}
         </p>
-        <div className="flex items-center space-x-6 text-xs text-slate-400 border-t border-slate-900 pt-3">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400 border-t border-slate-900 pt-3">
           <span className="flex items-center">
             <MapPin className="h-3.5 w-3.5 mr-1 text-emerald-400" />
             Distance: {match.distanceKm.toFixed(1)} km
           </span>
           <span>Match Confidence: {(match.matchConfidence * 100).toFixed(0)}%</span>
+          <span className="text-slate-500">|</span>
+          <span>
+            Connected Partner: <strong className="text-slate-200">{myRole === 'source' ? match.targetBusinessName : match.sourceBusinessName}</strong>
+          </span>
+          <span>
+            Partner ID: <strong className="text-slate-200 font-mono">{myRole === 'source' ? match.targetBusinessId : match.sourceBusinessId}</strong>
+          </span>
         </div>
       </div>
 

@@ -50,4 +50,15 @@ export class AdminService {
   async getBusinesses() {
     return this.repository.getBusinesses();
   }
+
+  async resetUserPassword(userId: string, newPassword: string) {
+    if (!userId || !newPassword) {
+      throw new AppError(ErrorCodes.INVALID_REQUEST, 400, 'userId and newPassword are required');
+    }
+    if (newPassword.length < 8) {
+      throw new AppError(ErrorCodes.INVALID_REQUEST, 400, 'New password must be at least 8 characters');
+    }
+    await this.repository.resetUserPassword(userId, newPassword);
+    return { success: true, message: 'Password reset successfully' };
+  }
 }

@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { ArrowRight, Recycle, Shield, TrendingUp, Handshake } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import ThemeToggle from "@/components/ThemeToggle";
+
 
 export default function Home() {
   const { token, user } = useAuth();
@@ -45,6 +47,7 @@ export default function Home() {
                 </Link>
               </>
             )}
+            <ThemeToggle className="relative top-0 right-0 z-10" />
           </div>
         </div>
       </header>
@@ -52,6 +55,7 @@ export default function Home() {
       {/* Hero Section */}
       <main className="flex-1 flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center max-w-3xl mx-auto space-y-6">
+
           <div className="inline-flex items-center space-x-2 bg-emerald-500/5 px-3 py-1 rounded-full border border-emerald-500/10 text-xs font-semibold text-emerald-400">
             <span>Now Live: Phase 1b local integration</span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>

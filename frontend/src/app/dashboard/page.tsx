@@ -124,10 +124,6 @@ export default function Dashboard() {
   const [co2Saved, setCo2Saved] = useState(0);
   const [dollarsSaved, setDollarsSaved] = useState(0);
 
-  useEffect(() => {
-    fetchDashboardData();
-  }, []);
-
   const fetchDashboardData = async () => {
     setLoading(true);
     setError(null);
@@ -169,6 +165,10 @@ export default function Dashboard() {
     }
   };
 
+  useEffect(() => {
+    fetchDashboardData();
+  }, []);
+
   const handleDeleteConfirm = async () => {
     if (!deleteTarget) return;
     setDeleting(true);
@@ -188,21 +188,21 @@ export default function Dashboard() {
     switch (status) {
       case 'submitted':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/5 text-blue-400 border border-blue-500/10">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30">
             <Clock className="h-3.5 w-3.5" />
             <span>Classifying</span>
           </span>
         );
       case 'needs_followup':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/5 text-amber-400 border border-amber-500/10">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
             <AlertTriangle className="h-3.5 w-3.5" />
             <span>Clarification Needed</span>
           </span>
         );
       case 'hazard_detected':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/5 text-red-400 border border-red-500/10">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/15 text-red-300 border border-red-500/30">
             <ShieldAlert className="h-3.5 w-3.5" />
             <span>Blocked (Hazardous)</span>
           </span>
@@ -210,35 +210,35 @@ export default function Dashboard() {
       case 'low_confidence':
       case 'no_match_found':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-500/5 text-slate-400 border border-slate-500/10">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-600/30 text-slate-300 border border-slate-500/40">
             <AlertTriangle className="h-3.5 w-3.5" />
             <span>No Match Found</span>
           </span>
         );
       case 'match_proposed':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/5 text-emerald-400 border border-emerald-500/10">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
             <TrendingUp className="h-3.5 w-3.5" />
             <span>Match Proposed</span>
           </span>
         );
       case 'both_accepted':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-500/5 text-teal-400 border border-teal-500/10">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-teal-500/40">
             <CheckCircle className="h-3.5 w-3.5" />
             <span>Logistics Booked</span>
           </span>
         );
       case 'verified':
         return (
-          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-500/5 text-indigo-400 border border-indigo-500/10">
+          <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
             <Award className="h-3.5 w-3.5" />
             <span>Verified (Impact Issued)</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-500/5 text-slate-400 border border-slate-500/10">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-600/30 text-slate-300 border border-slate-500/40">
             {status}
           </span>
         );
@@ -365,29 +365,29 @@ export default function Dashboard() {
               </Link>
             </div>
           ) : (
-            <div className="bg-slate-900/30 border border-slate-900 rounded-3xl overflow-hidden divide-y divide-slate-900">
+            <div className="bg-slate-900/40 border border-slate-700 rounded-3xl overflow-hidden divide-y divide-slate-700/60">
               {submissions.map((sub) => (
                 <div
                   key={sub.id}
-                  className="p-6 hover:bg-slate-900/10 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-6 hover:bg-slate-900/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
-                  <div className="space-y-1.5 max-w-xl">
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs text-slate-500">
+                  <div className="space-y-2 max-w-xl">
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <span className="text-xs text-slate-100 font-medium">
                         Submitted {new Date(sub.createdAt).toLocaleDateString()}
                       </span>
                       {getStatusBadge(sub.status)}
                     </div>
-                    <h4 className="font-semibold text-white text-sm line-clamp-1">
+                    <h4 className="font-bold text-white text-base line-clamp-2 leading-snug">
                       {sub.rawDescription}
                     </h4>
                     {sub.classification && (
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-slate-100">
                         Classified as:{' '}
-                        <span className="text-slate-300 font-medium">
+                        <span className="text-emerald-400 font-semibold">
                           {sub.classification.primaryCategory.replace('_', ' ')}
                         </span>{' '}
-                        (Confidence: {(sub.classification.confidence * 100).toFixed(0)}%)
+                        <span className="text-slate-100">(Confidence: {(sub.classification.confidence * 100).toFixed(0)}%)</span>
                       </p>
                     )}
                   </div>
@@ -396,8 +396,9 @@ export default function Dashboard() {
                     {sub.status === 'match_proposed' && (
                       <Link
                         href={`/dashboard/match/${sub.id}`}
-                        className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1"
+                        className="bg-emerald-500 hover:bg-emerald-400 text-white border border-emerald-400/30 px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 shadow-md shadow-emerald-500/20"
                       >
+                        <TrendingUp className="h-4 w-4" />
                         <span>Review Proposed Match</span>
                         <ChevronRight className="h-4 w-4" />
                       </Link>
@@ -405,8 +406,9 @@ export default function Dashboard() {
                     {(sub.status === 'both_accepted' || sub.status === 'verified') && (
                       <Link
                         href={`/dashboard/deal/${sub.id}`}
-                        className="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1"
+                        className="bg-teal-600 hover:bg-teal-500 text-white border border-teal-500/30 px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 shadow-md shadow-teal-500/20"
                       >
+                        <CheckCircle className="h-4 w-4" />
                         <span>Track Deal</span>
                         <ChevronRight className="h-4 w-4" />
                       </Link>
@@ -414,8 +416,9 @@ export default function Dashboard() {
                     {sub.status === 'needs_followup' && (
                       <Link
                         href={`/dashboard/submit?followup=${sub.id}`}
-                        className="bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/20 px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1"
+                        className="bg-amber-500 hover:bg-amber-400 text-white border border-amber-400/30 px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 shadow-md shadow-amber-500/20"
                       >
+                        <AlertTriangle className="h-4 w-4" />
                         <span>Respond to Question</span>
                         <ChevronRight className="h-4 w-4" />
                       </Link>

@@ -19,16 +19,12 @@ services:
     build:
       context: ./ms1-core-api
       dockerfile: Dockerfile
+    env_file:
+      - ./ms1-core-api/.env
     ports:
       - '4000:4000'
     environment:
-      DATABASE_URL: postgresql://ecomatch:ecomatch@postgres:5432/ecomatch
-      JWT_SECRET: dev-secret-key-change-in-production
       MS2_BASE_URL: http://ms2:8000
-      NODE_ENV: development
-    depends_on:
-      postgres:
-        condition: service_healthy
     volumes:
       - ./ms1-core-api:/app
       - /app/node_modules

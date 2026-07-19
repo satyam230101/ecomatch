@@ -13,6 +13,7 @@ export default function CertificatePrintPage({ params }: { params: Promise<{ id:
   const [data, setData] = useState<{
     certificate: any;
     match: any;
+    issuedDate: string;
   } | null>(null);
 
   useEffect(() => {
@@ -23,6 +24,7 @@ export default function CertificatePrintPage({ params }: { params: Promise<{ id:
         setData({
           certificate: certData,
           match: matchData.match,
+          issuedDate: new Date(certData.issuedAt || Date.now()).toLocaleDateString(),
         });
       } catch (err: any) {
         setError(err.message || 'Failed to load certificate');
@@ -145,7 +147,7 @@ export default function CertificatePrintPage({ params }: { params: Promise<{ id:
               {certificate.id}
             </span>
             <span className="text-[9px] text-slate-400 block mt-1">
-              Issued: {new Date(certificate.issuedAt || Date.now()).toLocaleDateString()}
+              Issued: {data.issuedDate}
             </span>
           </div>
         </div>

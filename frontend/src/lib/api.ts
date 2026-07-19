@@ -48,6 +48,7 @@ export const api = {
   // Auth
   signup: (body: any) => request('/auth/signup', { method: 'POST', body: JSON.stringify(body) }),
   login: (body: any) => request('/auth/login', { method: 'POST', body: JSON.stringify(body) }),
+  resetPassword: (body: any) => request('/auth/reset-password', { method: 'POST', body: JSON.stringify(body) }),
 
   // Submissions
   createSubmission: (body: any) => request('/submissions', { method: 'POST', body: JSON.stringify(body) }),
@@ -103,6 +104,11 @@ export const api = {
   updateProfile: (businessId: string, body: any) => request(`/businesses/${businessId}`, { method: 'PUT', body: JSON.stringify(body) }),
   deleteAccount: () => request('/auth/account', { method: 'DELETE' }),
   getAdminBusinesses: () => request('/admin/businesses'),
+  adminResetPassword: (userId: string, newPassword: string) =>
+    request(`/admin/users/${userId}/reset-password`, {
+      method: 'POST',
+      body: JSON.stringify({ newPassword }),
+    }),
 };
 
 

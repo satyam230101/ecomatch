@@ -86,5 +86,13 @@ export class AuthRepository {
     const db = getDb();
     await db.delete(schema.users).where(eq(schema.users.id, userId));
   }
+
+  async updateUserPassword(userId: string, passwordHash: string) {
+    const db = getDb();
+    await db
+      .update(schema.users)
+      .set({ passwordHash })
+      .where(eq(schema.users.id, userId));
+  }
 }
 

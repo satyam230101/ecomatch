@@ -1,4 +1,5 @@
 import { eq, and, or } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/pg-core';
 import { getDb, schema } from '../../db';
 
 export class MatchesRepository {
@@ -28,22 +29,56 @@ export class MatchesRepository {
 
   async getMatchById(matchId: string) {
     const db = getDb();
+    const sourceBusiness = alias(schema.businesses, 'sourceBusiness');
+    const targetBusiness = alias(schema.businesses, 'targetBusiness');
+
     const result = await db
-      .select()
+      .select({
+        match: schema.matches,
+        sourceBusinessName: sourceBusiness.name,
+        targetBusinessName: targetBusiness.name,
+      })
       .from(schema.matches)
+      .leftJoin(sourceBusiness, eq(schema.matches.sourceBusinessId, sourceBusiness.id))
+      .leftJoin(targetBusiness, eq(schema.matches.targetBusinessId, targetBusiness.id))
       .where(eq(schema.matches.id, matchId))
       .limit(1);
-    return result[0] || null;
+
+    if (result.length > 0) {
+      return {
+        ...result[0].match,
+        sourceBusinessName: result[0].sourceBusinessName,
+        targetBusinessName: result[0].targetBusinessName,
+      };
+    }
+    return null;
   }
 
   async getMatchBySubmissionId(submissionId: string) {
     const db = getDb();
+    const sourceBusiness = alias(schema.businesses, 'sourceBusiness');
+    const targetBusiness = alias(schema.businesses, 'targetBusiness');
+
     const result = await db
-      .select()
+      .select({
+        match: schema.matches,
+        sourceBusinessName: sourceBusiness.name,
+        targetBusinessName: targetBusiness.name,
+      })
       .from(schema.matches)
+      .leftJoin(sourceBusiness, eq(schema.matches.sourceBusinessId, sourceBusiness.id))
+      .leftJoin(targetBusiness, eq(schema.matches.targetBusinessId, targetBusiness.id))
       .where(eq(schema.matches.submissionId, submissionId))
       .limit(1);
-    return result[0] || null;
+
+    if (result.length > 0) {
+      return {
+        ...result[0].match,
+        sourceBusinessName: result[0].sourceBusinessName,
+        targetBusinessName: result[0].targetBusinessName,
+      };
+    }
+    return null;
   }
 
   async getOutreachDraftsByMatchId(matchId: string) {

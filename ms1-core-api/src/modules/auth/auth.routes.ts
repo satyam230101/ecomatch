@@ -12,7 +12,7 @@ const controller = new AuthController(service);
 
 router.post('/signup', controller.signup);
 router.post('/login', controller.login);
-router.get('/verify-email', controller.verifyEmail);
+router.post('/reset-password', controller.resetPassword);
 router.delete('/account', authMiddleware, controller.deleteAccount);
 
 export default router;

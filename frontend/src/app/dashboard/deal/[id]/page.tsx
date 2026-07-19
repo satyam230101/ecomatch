@@ -60,10 +60,6 @@ export default function DealTracker({ params }: { params: Promise<{ id: string }
   };
 
   
-  useEffect(() => {
-    fetchDealData();
-  }, [submissionId]);
-
   const fetchDealData = async () => {
     setLoading(true);
     setError(null);
@@ -93,6 +89,10 @@ export default function DealTracker({ params }: { params: Promise<{ id: string }
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchDealData();
+  }, [submissionId]);
 
   const handleUploadEvidence = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -158,6 +158,10 @@ export default function DealTracker({ params }: { params: Promise<{ id: string }
   // Determine current user's verification record
   const myVerification = verifications.find(v => v.businessId === user?.businessId);
   const partnerVerification = verifications.find(v => v.businessId !== user?.businessId);
+
+  const myRole = match.sourceBusinessId === user?.businessId ? 'source' : 'target';
+  const counterpartyName = myRole === 'source' ? match.targetBusinessName : match.sourceBusinessName;
+  const counterpartyId = myRole === 'source' ? match.targetBusinessId : match.sourceBusinessId;
 
   // Status mapping
   const timelineSteps = [
@@ -238,6 +242,21 @@ export default function DealTracker({ params }: { params: Promise<{ id: string }
           </div>
         </div>
       )}
+
+      {/* Connected Partner Details */}
+      <div className="bg-slate-900/40 border border-slate-900 p-6 rounded-3xl backdrop-blur-sm space-y-4">
+        <h4 className="font-bold text-white text-sm">Established Connection Details</h4>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm bg-slate-950 p-4 rounded-2xl border border-slate-900/80">
+          <div>
+            <span className="text-[10px] text-slate-500 font-semibold uppercase block">Partner Business Name</span>
+            <span className="text-white font-bold mt-1 block">{counterpartyName || 'N/A'}</span>
+          </div>
+          <div>
+            <span className="text-[10px] text-slate-500 font-semibold uppercase block">Partner Business ID</span>
+            <span className="text-emerald-400 font-mono mt-1 block">{counterpartyId || 'N/A'}</span>
+          </div>
+        </div>
+      </div>
 
       {/* Main Grid split: Verification Form & Certificate */}
 

@@ -4,7 +4,7 @@
 
 ## For Windows PowerShell
 
-Save as `quick-setup.ps1` in the root `d:\Project\EcoMatch\` directory:
+Save as `quick-setup.ps1` in the root `d:\bootcamp project  final yr\New folder\EcoMatch\` directory:
 
 ```powershell
 # EcoMatch Phase 1a — Quick Setup Script
@@ -94,7 +94,7 @@ function Setup-MS1 {
     Write-Host "Setting up ms1-core-api..." -ForegroundColor Yellow
     Write-Host ""
     
-    $ms1Dir = "d:\Project\EcoMatch\ms1-core-api"
+    $ms1Dir = "d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api"
     
     if (-not (Test-Path $ms1Dir)) {
         Write-Host "✗ ms1-core-api directory not found at $ms1Dir" -ForegroundColor Red
@@ -134,7 +134,7 @@ function Setup-MS2 {
     Write-Host "Setting up ms2-agent-service..." -ForegroundColor Yellow
     Write-Host ""
     
-    $ms2Dir = "d:\Project\EcoMatch\ms2-agent-service"
+    $ms2Dir = "d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service"
     
     if (-not (Test-Path $ms2Dir)) {
         Write-Host "✗ ms2-agent-service directory not found at $ms2Dir" -ForegroundColor Red
@@ -188,7 +188,7 @@ function Start-MS1 {
     Show-Banner
     Write-Host "Starting ms1-core-api..." -ForegroundColor Yellow
     
-    $ms1Dir = "d:\Project\EcoMatch\ms1-core-api"
+    $ms1Dir = "d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api"
     cd $ms1Dir
     
     Write-Host ""
@@ -203,7 +203,7 @@ function Start-MS2 {
     Show-Banner
     Write-Host "Starting ms2-agent-service..." -ForegroundColor Yellow
     
-    $ms2Dir = "d:\Project\EcoMatch\ms2-agent-service"
+    $ms2Dir = "d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service"
     cd $ms2Dir
     
     & .\venv\Scripts\Activate.ps1
@@ -221,7 +221,7 @@ function Start-DB {
     Show-Banner
     Write-Host "Starting PostgreSQL..." -ForegroundColor Yellow
     
-    $ms1Dir = "d:\Project\EcoMatch\ms1-core-api"
+    $ms1Dir = "d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api"
     cd $ms1Dir
     
     Write-Host ""
@@ -283,7 +283,7 @@ function Test-MS1 {
     Show-Banner
     Write-Host "Running ms1 tests..." -ForegroundColor Yellow
     
-    $ms1Dir = "d:\Project\EcoMatch\ms1-core-api"
+    $ms1Dir = "d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api"
     cd $ms1Dir
     
     Write-Host ""
@@ -294,7 +294,7 @@ function Test-MS2 {
     Show-Banner
     Write-Host "Running ms2 tests..." -ForegroundColor Yellow
     
-    $ms2Dir = "d:\Project\EcoMatch\ms2-agent-service"
+    $ms2Dir = "d:\bootcamp project  final yr\New folder\EcoMatch\ms2-agent-service"
     cd $ms2Dir
     
     & .\venv\Scripts\Activate.ps1
@@ -308,7 +308,7 @@ function Clean-Up {
     Write-Host "Cleaning up..." -ForegroundColor Yellow
     Write-Host ""
     
-    $ms1Dir = "d:\Project\EcoMatch\ms1-core-api"
+    $ms1Dir = "d:\bootcamp project  final yr\New folder\EcoMatch\ms1-core-api"
     cd $ms1Dir
     
     Write-Host "Stopping PostgreSQL..." -ForegroundColor Green

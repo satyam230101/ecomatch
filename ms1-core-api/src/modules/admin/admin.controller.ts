@@ -79,4 +79,16 @@ export class AdminController {
       next(error);
     }
   };
+
+  resetUserPassword = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const { userId } = req.params;
+      const { newPassword } = req.body;
+      const result = await this.service.resetUserPassword(userId, newPassword);
+      logger.info('Admin reset user password', { traceId: req.traceId, targetUserId: userId });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  };
 }

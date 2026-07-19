@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { api } from '@/lib/api';
 import { Recycle, LayoutDashboard, PlusCircle, LogOut, Loader2, Settings, User, Trash2, X } from 'lucide-react';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, logout, deleteAccount, updateUser, loading } = useAuth();
@@ -208,7 +209,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             {pathname === '/dashboard' ? 'Business Dashboard' : pathname.includes('/submit') ? 'Submit Surplus' : 'Deal Details'}
           </h1>
           <div className="flex items-center space-x-4">
-            <span className="text-xs text-slate-500">Local Dev System</span>
+            
+            <ThemeToggle className="relative top-0 right-0 z-10" />
           </div>
         </header>
 
